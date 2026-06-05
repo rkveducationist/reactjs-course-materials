@@ -2,6 +2,9 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Home from "./components/Home";
 import Users from "./components/Users";
+import withLogger from "./HOC";
+
+const HomeWithLogger = withLogger(Home);
 
 function App() {
   return (
@@ -9,7 +12,7 @@ function App() {
       <Navbar />
 
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<HomeWithLogger />} />
         <Route path="/users" element={<Users />}  />
       </Routes>
     </BrowserRouter>
